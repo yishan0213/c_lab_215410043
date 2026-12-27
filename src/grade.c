@@ -4,6 +4,7 @@
  * 一次完成一個 Level,執行 make test 看看過了幾關,再 commit + push。
  */
 #include "grade.h"
+#include <math.h>
 
 /* ===== Level 1:運算 + 迴圈 ===== */
 int sum_scores(int a[], int n)
@@ -75,6 +76,7 @@ void min_max(int a[], int n, int *min, int *max)
     }
 }
 
+
 /* ===== Level 4:傳值 vs 傳址 ===== */
 void swap_by_value(int x, int y)
 {
@@ -102,6 +104,59 @@ void bubble_sort(int a[], int n)
             if (a[j] > a[j + 1]) {
                 swap(&a[j], &a[j + 1]);
             }
+        }
+    }
+}
+/* ===== 加分題1:開根號乘以10===== */
+int curve(int score)
+{
+    return (int)(sqrt(score) * 10);
+}
+/* ===== 加分題2:計算交換次數===== */
+
+void bubble_sort_count(int a[], int n, int *swaps)
+{
+    int i, j;
+
+    *swaps = 0;
+    for (i = 0; i < n; i++) {
+        for (j = 0; j < n - 1 - i; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(&a[j], &a[j + 1]);
+                (*swaps)++;
+            }
+        }
+    }
+}
+/* ===== 加分題3:提早結束的泡沫排序===== */
+
+/// @brief 
+/// @param a 
+/// @param n 
+/// @param swaps 
+/// @param rounds 
+void bubble_sort_early_count(int a[], int n, int *swaps, int *rounds)
+{
+    int i, j;
+    int swapped;
+
+    *swaps = 0;
+    *rounds = 0;
+
+    for (i = 0; i < n; i++) {
+        swapped = 0;
+        (*rounds)++;
+
+        for (j = 0; j < n - 1 - i; j++) {
+            if (a[j] > a[j + 1]) {
+                swap(&a[j], &a[j + 1]);
+                (*swaps)++;
+                swapped = 1;
+            }
+        }
+
+        if (!swapped) {
+            break;
         }
     }
 }
